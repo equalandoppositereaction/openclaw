@@ -1823,10 +1823,7 @@ function feedPluginEnabledForPolicy(
   feeds: Record<string, unknown>,
   config: Record<string, unknown>,
 ): boolean {
-  return (
-    feedPluginEnabledForPolicySearch(plugins, feeds, config) &&
-    (feeds.enabled === true || config.enabled === true)
-  );
+  return feedPluginEnabledForPolicySearch(plugins, feeds, config);
 }
 
 function feedPluginEnabledForPolicySearch(

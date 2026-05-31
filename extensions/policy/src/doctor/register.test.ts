@@ -849,7 +849,7 @@ describe("registerPolicyDoctorChecks", () => {
     );
   });
 
-  it("does not satisfy required feed sources from an inactive Feeds plugin", async () => {
+  it("satisfies required feed sources from a default-enabled Feeds config", async () => {
     const configPath = join(workspaceDir, "openclaw.jsonc");
     await fs.writeFile(configPath, "{}", "utf-8");
     await fs.writeFile(
@@ -891,7 +891,7 @@ describe("registerPolicyDoctorChecks", () => {
       }),
     );
 
-    expect(result.findings).toEqual(
+    expect(result.findings).not.toEqual(
       expect.arrayContaining([
         expect.objectContaining({
           checkId: "policy/feeds-required-source-missing",
