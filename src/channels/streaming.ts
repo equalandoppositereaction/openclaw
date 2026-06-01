@@ -539,29 +539,9 @@ export function createChannelProgressDraftGate(params: {
     if (disposed || started) {
       return startPromise ?? Promise.resolve();
     }
-    if (startPromise) {
-      return startPromise;
-    }
-    clearTimer();
     started = true;
-    const nextStart = Promise.resolve()
-      .then(params.onStart)
-      .then(() => {
-        if (disposed) {
-          started = false;
-        }
-        if (startPromise === nextStart) {
-          startPromise = undefined;
-        }
-      })
-      .catch((error: unknown) => {
-        if (startPromise === nextStart) {
-          startPromise = undefined;
-        }
-        started = false;
-        throw error;
-      });
-    startPromise = nextStart;
+    clearTimer();
+    startPromise = Promise.resolve().then(params.onStart);
     return startPromise;
   };
 
@@ -587,10 +567,6 @@ export function createChannelProgressDraftGate(params: {
         return false;
       }
       workEvents += 1;
-      if (startPromise) {
-        await startPromise;
-        return started;
-      }
       if (started) {
         return true;
       }
@@ -606,7 +582,6 @@ export function createChannelProgressDraftGate(params: {
     },
     cancel(): void {
       disposed = true;
-      started = false;
       clearTimer();
     },
   };
